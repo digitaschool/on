@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CNN – Breaking News</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    /* NAV */
+    nav {
+      background: #000;
+      border-bottom: 2px solid #cc0000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+    }
+    .logo { font-size: 2rem; font-weight: 900; color: #cc0000; letter-spacing: 2px; }
+    .nav-links a { color: #aaa; text-decoration: none; margin: 0 10px; font-size: 0.8rem; text-transform: uppercase; }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 380px; height: 520px; }
+
+    .hero-left { position: relative; overflow: hidden; }
+    .hero-left img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+
+    .hero-text { position: absolute; bottom: 30px; left: 30px; right: 20px; }
+    .hero-text .time { font-size: 0.8rem; color: #aaa; margin-bottom: 8px; }
+    .hero-text h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 4px; }
+    .big-red { font-size: 3rem; font-weight: 900; color: #cc0000; line-height: 1; display: block; }
+    .hero-text .sub { font-size: 1.1rem; margin: 6px 0 4px; }
+    .hero-text .sub2 { font-size: 0.85rem; color: #aaa; margin-bottom: 16px; }
+    .hero-text button { background: #cc0000; color: #fff; border: none; padding: 9px 18px; font-size: 0.85rem; cursor: pointer; }
+    .hero-text button:hover { background: #ff0000; }
+
+    /* SIDEBAR */
+    .hero-right { background: #111; border-left: 1px solid #222; display: flex; flex-direction: column; }
+
+    .live-card { position: relative; height: 190px; overflow: hidden; flex-shrink: 0; }
+    .live-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4); }
+    .live-badge { position: absolute; top: 10px; left: 10px; background: #cc0000; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; letter-spacing: 2px; display: flex; align-items: center; gap: 5px; }
+    .live-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: blink 1s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.1} }
+    .center-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .cnn-label { font-size: 3rem; font-weight: 900; color: #fff; letter-spacing: 4px; }
+    .fast-label { font-size: 1.3rem; font-style: italic; color: #fff; }
+
+    .progress-wrap { background: #1a1a1a; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #222; }
+    .progress-track { flex: 1; height: 3px; background: #333; border-radius: 2px; }
+    .progress-fill { width: 40%; height: 100%; background: #cc0000; border-radius: 2px; }
+    .progress-wrap span { font-size: 0.7rem; color: #888; }
+
+    .live-caption { padding: 8px 14px; font-size: 0.8rem; color: #aaa; border-bottom: 1px solid #222; }
+
+    .side-card { display: grid; grid-template-columns: 110px 1fr; border-bottom: 1px solid #222; cursor: pointer; }
+    .side-card:hover { background: #1a1a1a; }
+    .side-card img { width: 110px; height: 78px; object-fit: cover; display: block; }
+    .side-card p { padding: 10px; font-size: 0.8rem; line-height: 1.4; color: #ccc; }
+
+    /* TICKER */
+    .ticker { background: #cc0000; display: flex; align-items: center; height: 34px; overflow: hidden; }
+    .ticker-label { background: #900; padding: 0 14px; height: 100%; display: flex; align-items: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+    .ticker-scroll { flex: 1; overflow: hidden; }
+    .ticker-inner { display: flex; animation: scroll 24s linear infinite; white-space: nowrap; }
+    .ticker-inner span { padding: 0 30px; font-size: 0.8rem; font-weight: 600; }
+    @keyframes scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* BOTTOM */
+    .bottom { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; padding: 24px 20px; border-top: 1px solid #222; }
+    .bottom-card img { width: 100%; height: 150px; object-fit: cover; display: block; margin-bottom: 8px; }
+    .bottom-card .tag { font-size: 0.7rem; font-weight: 700; color: #cc0000; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .bottom-card h3 { font-size: 0.88rem; font-weight: 700; line-height: 1.4; color: #eee; }
+    .bottom-card .meta { font-size: 0.72rem; color: #666; margin-top: 5px; }
+
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: #111; border: 1px solid #333; max-width: 500px; width: 90%; padding: 32px; position: relative; }
+    .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #aaa; font-size: 1.4rem; cursor: pointer; }
+    .modal-close:hover { color: #fff; }
+    .modal h2 { font-size: 1.8rem; color: #cc0000; margin-bottom: 12px; }
+    .modal p { font-size: 0.95rem; line-height: 1.7; color: #ccc; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">CNN</div>
+    <div class="nav-links">
+      <a href="#">World</a>
+      <a href="#">US</a>
+      <a href="#">Politics</a>
+      <a href="#">Business</a>
+      <a href="#">Health</a>
+      <a href="#">Tech</a>
+      <a href="#">Sport</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <img src="https://images.unsplash.com/photo-1580818144503-0e94ad1a3df3?w=1200&q=80" alt="news" />
+      <div class="hero-text">
+        <p class="time">2 Hours ago</p>
+        <h1>Israel's renewed strikes on Gaza leave over
+          <span class="big-red">400 People Dead,</span>
+        </h1>
+        <p class="sub">Health ministry says.</p>
+        <p class="sub2">It's the deadliest day in the enclave for 15 months.</p>
+        <button id="seeMoreBtn">See More..</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="live-card">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="CNN Fast" />
+        <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+        <div class="center-text">
+          <span class="cnn-label">CNN</span>
+          <span class="fast-label">Fast</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <span>&#9654;</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span>10:00 / 25:00</span>
+      </div>
+      <p class="live-caption">Catch up on today's global news</p>
+      <div class="side-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Blobfish_%28Psychrolutes_marcidus%29.jpg/320px-Blobfish_%28Psychrolutes_marcidus%29.jpg" alt="Blobfish" />
+        <p>Blobfish overcomes notoriety as 'world's ugliest animal' to win fish of the year</p>
+      </div>
+      <div class="side-card">
+        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=300&q=80" alt="BYD" />
+        <p>Blobfish overcomes notoriety as 'world's ugliest animal' to win fish of the year</p>
+      </div>
+      <div class="side-card">
+        <img src="https://images.unsplash.com/photo-1617704548623-340376564e68?w=300&q=80" alt="Tesla" />
+        <p>Blobfish overcomes notoriety as 'world's ugliest animal' to win fish of the year</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-label">Breaking</div>
+    <div class="ticker-scroll">
+      <div class="ticker-inner">
+        <span>Israel–Gaza ceasefire talks stalled as strikes intensify</span>
+        <span>&#9679;</span>
+        <span>Markets tumble amid new tariff announcements</span>
+        <span>&#9679;</span>
+        <span>Ukraine requests emergency NATO summit</span>
+        <span>&#9679;</span>
+        <span>WHO warns of new respiratory illness spreading in Southeast Asia</span>
+        <span>&#9679;</span>
+        <span>Israel–Gaza ceasefire talks stalled as strikes intensify</span>
+        <span>&#9679;</span>
+        <span>Markets tumble amid new tariff announcements</span>
+        <span>&#9679;</span>
+        <span>Ukraine requests emergency NATO summit</span>
+        <span>&#9679;</span>
+        <span>WHO warns of new respiratory illness spreading in Southeast Asia</span>
+        <span>&#9679;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom">
+    <div class="bottom-card">
+      <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&q=80" alt="Politics" />
+      <p class="tag">Politics</p>
+      <h3>Congress set to vote on emergency aid package</h3>
+      <p class="meta">1 hour ago</p>
+    </div>
+    <div class="bottom-card">
+      <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&q=80" alt="Business" />
+      <p class="tag">Business</p>
+      <h3>Global stocks fall as investors brace for tariff impact</h3>
+      <p class="meta">3 hours ago</p>
+    </div>
+    <div class="bottom-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Health" />
+      <p class="tag">Health</p>
+      <h3>New study links ultra-processed foods to accelerated aging</h3>
+      <p class="meta">5 hours ago</p>
+    </div>
+    <div class="bottom-card">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80" alt="Tech" />
+      <p class="tag">Tech</p>
+      <h3>AI regulation bill gains bipartisan support in Senate</h3>
+      <p class="meta">6 hours ago</p>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h2>400 People Dead</h2>
+      <p>Israeli forces launched a sweeping series of airstrikes across the Gaza Strip, killing more than 400 people according to the Hamas-run health ministry — making it the deadliest single day in the enclave in over 15 months of conflict.</p>
+    </div>
+  </div>
+
+  <script>
+    // Open modal
+    document.getElementById('seeMoreBtn').addEventListener('click', function () {
+      document.getElementById('modalOverlay').classList.add('open');
+    });
+
+    // Close modal - X button
+    document.getElementById('modalClose').addEventListener('click', function () {
+      document.getElementById('modalOverlay').classList.remove('open');
+    });
+
+    // Close modal - click outside
+    document.getElementById('modalOverlay').addEventListener('click', function (e) {
+      if (e.target === this) this.classList.remove('open');
+    });
+
+    // Progress bar animation
+    var pct = 40;
+    setInterval(function () {
+      pct = pct >= 100 ? 0 : pct + 0.05;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }, 300);
+
+    // Pause ticker on hover
+    var ticker = document.querySelector('.ticker-inner');
+    ticker.addEventListener('mouseenter', function () { ticker.style.animationPlayState = 'paused'; });
+    ticker.addEventListener('mouseleave', function () { ticker.style.animationPlayState = 'running'; });
+  </script>
+
+</body>
+</html>

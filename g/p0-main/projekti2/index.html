@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>ONews - Latest Updates</title>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid nav-container">
+        <a class="logo" href="#">
+            <img src="img/Screenshot_2026-03-30_182554-removebg-preview (1) (1).png" alt="News Logo">
+            <span>O<span>News</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navLinks">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 nav-links">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Top News</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Sport</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Health</a></li>
+            </ul>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search news...">
+                <button><img src="img/loupe (1).png" width="20px" height="20px"></button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+    <div id="carouselExampleIndicators" class="carousel slide">
+    <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+    
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="img/Gemini_Generated_Image_xq7havxq7havxq7h.png" class="d-block w-100" alt="Lajmi 1">
+             <div class="carousel-caption d-none d-md-block">
+                <h5>TechNova hap qendrën e re</h5>
+                <p>TechNova hap qendrën e re të inovacionit me mbi 500 vende pune.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="img/Gemini_Generated_Image_8qro9d8qro9d8qro.png" class="d-block w-100" alt="Lajmi 2">
+             <div class="carousel-caption d-none d-md-block">
+                <h5>Lamtumira e Legjendës</h5>
+                <p>Momente emocionale nga fusha e blertë.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="img/Gemini_Generated_Image_xeefutxeefutxeef.png" class="d-block w-100" alt="Lajmi 3">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Qendra mjeksore</h5>
+                <p>Hapet qendra e re spitalore e pajisur me teknologjinë më moderne mjekësore.</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+    </div>
+
+    <section class="news-section py-5">
+        <div class="container-fluid px-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="LastNews">
+            <h3>Latest News</h3>
+        </div>
+                <a href="#" class="see-all">See all <span class="arrow">→</span></a>
+            </div>
+            <div class="row g-4" id="newsGrid"></div>
+        </div>
+    </section>
+
+
+    <footer class="footer-section">
+        <div class="container-fluid px-5">
+            <div class="row align-items-center py-4">
+                <div class="col-md-6 d-flex align-items-center gap-4">
+                    <h3><span>O<span>News</span></span></h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-threads"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="subscribe-box">
+                        <label>Subscribe to  <span>O<span>News</span></span> </label>
+                        <div class="input-group mt-2">
+                            <input type="email" placeholder="Enter your email here..." class="form-control">
+                            <button class="btn-send"><i class="bi bi-send"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="row py-5">
+                <div class="col-md-2">
+                    <h6>Space and Universe</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">NASA Missions</a></li>
+                        <li><a href="#">Extraterrestrials</a></li>
+                        <li><a href="#">New Planet Discovery</a></li>
+                        <li><a href="#">Neighborhood Planets</a></li>
+                        <li><a href="#">Satellite News</a></li>
+                        <li><a href="#">Astronaut Insights</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6>Our Planet</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Earth</a></li>
+                        <li><a href="#">Discover Animals</a></li>
+                        <li><a href="#">Plants and the Life</a></li>
+                        <li><a href="#">Human & Civilization</a></li>
+                        <li><a href="#">History & Future</a></li>
+                        <li><a href="#">Predict the Future</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6>Health and Science</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Newest Science</a></li>
+                        <li><a href="#">Science Projects</a></li>
+                        <li><a href="#">Science for Humanity</a></li>
+                        <li><a href="#">The Reality of Science</a></li>
+                        <li><a href="#">Human Health</a></li>
+                        <li><a href="#">Animals & Plants Health</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6>Technology</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Newest Technology</a></li>
+                        <li><a href="#">Technology for Humanity</a></li>
+                        <li><a href="#">Technology for Animals</a></li>
+                        <li><a href="#">Technology for Plants</a></li>
+                        <li><a href="#">Technology for the Planet</a></li>
+                        <li><a href="#">Technology for the Future</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6>Our Community</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Advertise</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">People Insights</a></li>
+                        <li><a href="#">Satellite News</a></li>
+                        <li><a href="#">Astronaut Insights</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6>Our Podcasts</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">It's All About Earth!</a></li>
+                        <li><a href="#">Become an Astronauts</a></li>
+                        <li><a href="#">Discover Other Life?</a></li>
+                        <li><a href="#">Our Neighborhoods</a></li>
+                        <li><a href="#">Earth From Space</a></li>
+                        <li><a href="#">The Future of Human</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
